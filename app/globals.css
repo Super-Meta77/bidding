@@ -1,0 +1,276 @@
+@import "tailwindcss";
+
+/* Drive Tailwind's `dark:` variant from our [data-theme] attribute rather than
+   the OS preference, so the in-app toggle is the single source of truth. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ---------------------------------------------------------------------------
+   Theme tokens.
+   Light and dark are both defined here and nowhere else. Components must use
+   the Tailwind utilities generated from these (bg-bg, text-ink, border-line,
+   …) rather than hardcoding a hex value.
+   Palette follows Upwork: #14a800 green, #001e00 ink, #5e6d55 muted ink.
+--------------------------------------------------------------------------- */
+
+:root,
+[data-theme="light"] {
+  --bg: #ffffff;
+  --surface: #f2f7f2;
+  --card: #ffffff;
+  --hover: #f2f7f2;
+  --line: #e4ebe4;
+  --line-strong: #d5e0d5;
+
+  --ink: #001e00;
+  --ink-muted: #5e6d55;
+  --ink-subtle: #9aaa97;
+
+  --chip: #f2f7f2;
+  --chip-ink: #001e00;
+
+  --brand: #14a800;
+  --brand-strong: #108a00;
+  --brand-link: #14a800;
+  --brand-soft: #e7f7e3;
+  --on-brand: #ffffff;
+
+  --danger: #be0611;
+  --danger-soft: #fbeae9;
+
+  --overlay: rgb(0 30 0 / 0.45);
+  --shadow: 0 1px 2px rgb(0 30 0 / 0.06), 0 8px 24px rgb(0 30 0 / 0.08);
+}
+
+[data-theme="dark"] {
+  --bg: #1a1a1a;
+  --surface: #202020;
+  --card: #242424;
+  --hover: #2c2c2c;
+  --line: #3a3a3a;
+  --line-strong: #4a4a4a;
+
+  --ink: #f2f7f2;
+  --ink-muted: #a5aea5;
+  --ink-subtle: #7d857d;
+
+  --chip: #333333;
+  --chip-ink: #e6ece6;
+
+  --brand: #14a800;
+  --brand-strong: #17c400;
+  --brand-link: #5ec83f;
+  --brand-soft: #1f2e1c;
+  --on-brand: #ffffff;
+
+  --danger: #ff6b6b;
+  --danger-soft: #33201f;
+
+  --overlay: rgb(0 0 0 / 0.6);
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.45);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-hover: var(--hover);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-subtle: var(--ink-subtle);
+
+  --color-chip: var(--chip);
+  --color-chip-ink: var(--chip-ink);
+
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-link: var(--brand-link);
+  --color-brand-soft: var(--brand-soft);
+  --color-on-brand: var(--on-brand);
+
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Focus ring, consistent everywhere. */
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+/* Slim scrollbars that follow the theme. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: var(--line-strong);
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background-clip: content-box;
+}
+
+/* ---------------------------------------------------------------------------
+   Markdown preview.
+   Upwork proposals are paragraphs, bold runs and bullet lists, so this stays
+   deliberately close to how a cover letter renders on Upwork itself.
+--------------------------------------------------------------------------- */
+
+.prose-upwork {
+  color: var(--ink);
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.prose-upwork > *:first-child {
+  margin-top: 0;
+}
+
+.prose-upwork > *:last-child {
+  margin-bottom: 0;
+}
+
+.prose-upwork p {
+  margin: 0 0 1rem;
+}
+
+.prose-upwork h1,
+.prose-upwork h2,
+.prose-upwork h3,
+.prose-upwork h4 {
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 1.5rem 0 0.75rem;
+}
+
+.prose-upwork h1 {
+  font-size: 1.5rem;
+}
+
+.prose-upwork h2 {
+  font-size: 1.25rem;
+}
+
+.prose-upwork h3 {
+  font-size: 1.0625rem;
+}
+
+.prose-upwork h4 {
+  font-size: 0.9375rem;
+}
+
+.prose-upwork strong {
+  font-weight: 600;
+}
+
+.prose-upwork a {
+  color: var(--brand-link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.prose-upwork ul,
+.prose-upwork ol {
+  margin: 0 0 1rem;
+  padding-left: 1.5rem;
+}
+
+.prose-upwork ul {
+  list-style: disc;
+}
+
+.prose-upwork ol {
+  list-style: decimal;
+}
+
+.prose-upwork li {
+  margin: 0.25rem 0;
+}
+
+.prose-upwork li::marker {
+  color: var(--ink-muted);
+}
+
+.prose-upwork blockquote {
+  margin: 0 0 1rem;
+  padding: 0.25rem 0 0.25rem 1rem;
+  border-left: 3px solid var(--line-strong);
+  color: var(--ink-muted);
+}
+
+.prose-upwork code {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.875em;
+  background: var(--chip);
+  padding: 0.125rem 0.375rem;
+  border-radius: 4px;
+}
+
+.prose-upwork pre {
+  margin: 0 0 1rem;
+  padding: 0.875rem 1rem;
+  background: var(--chip);
+  border-radius: 8px;
+  overflow-x: auto;
+}
+
+.prose-upwork pre code {
+  background: none;
+  padding: 0;
+  font-size: 0.8125rem;
+}
+
+.prose-upwork hr {
+  margin: 1.5rem 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+.prose-upwork table {
+  width: 100%;
+  margin: 0 0 1rem;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.prose-upwork th,
+.prose-upwork td {
+  border: 1px solid var(--line);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+
+.prose-upwork th {
+  background: var(--chip);
+  font-weight: 600;
+}
